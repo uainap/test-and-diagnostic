@@ -200,7 +200,7 @@ runPingTest()
                   echo "IPv6 default route $IPv6_Gateway_addr"
 
 		  routeEntry_global=`ip -6 route list | grep $WAN_INTERFACE | grep $erouterIP6`
-		  IPv6_Gateway_addr_global=`echo "$routeEntry_global" | cut -f1 -d\/`
+		  IPv6_Gateway_addr_global=`echo "$routeEntry_global" | grep -v '\/' | cut -f1 -d' '`
 
 		  # If we don't get the Network prefix we need this additional check to
 		  # retrieve the IPv6 GW Addr , here route entry and IPv6_Gateway_addr_global(which is retrived from above execution)
